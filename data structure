@@ -1,0 +1,48 @@
+print("Part-A,problem-2:")
+
+  word="madam"
+word2=word[::-1]
+print (word2)
+if word2==word:
+    print("palindrome")
+else:
+    print("not palindrome")   
+  
+
+print("Part-A,problem-3")
+  
+text="programming"
+print(text.count("p"))
+print(text.count("r"))
+print(text.count("o"))
+print(text.count("g"))
+print(text.count("a"))
+print(text.count("m"))
+print(text.count("i"))
+print(text.count("n"))
+
+print("Part-A,problem-4")
+  
+s = input("Enter a string: ")
+
+result = ""
+
+for char in s:
+    if char not in result:
+        result += char
+
+print(result) 
+
+
+print("Part-A,problem-5")
+  
+sentence="data structures are interesting"
+words = sentence.split()
+
+print("Part-A,problem-5")
+sentence="data structures are interesting"
+words = sentence.split()
+reversed_sentence = " ".join(words[::-1])
+print(reversed_sentence)
+
+

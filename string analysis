@@ -1,0 +1,22 @@
+text="DataStructure123!"
+print("part-1:")
+print(len(text))
+print("part-2:")
+vowels = "aeiouAEIOU"
+text_vowels = [char for char in text if char in vowels]
+print(text_vowels)
+print("part-3:")
+consonants = [char for char in text if char not in vowels]
+print(consonants)
+print("part-4:") 
+print(text.upper())
+print(text.lower())
+print("part-5:")
+text_digits = [char for char in text if char.isdigit()]
+print(text_digits)
+print("part-6:")
+text_special_chars = [char for char in text if not char.isalnum()]
+print(text_special_chars)
+print("part-7:")
+text_reversed = text[::-1]
+print(text_reversed)

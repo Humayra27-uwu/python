@@ -1,0 +1,52 @@
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class Stacklist:
+    def __init__(self):
+        self.top = None
+
+    def is_empty(self):
+        return self.top is None
+
+    def push(self, data):
+        node = Node(data)
+        node.next = self.top
+        self.top = node
+
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("pop from an empty stack")
+
+        data = self.top.data
+        self.top = self.top.next
+        return data
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("peek at an empty stack")
+
+        return self.top.data
+
+    def display(self):
+        current = self.top
+        items = []
+
+        while current is not None:
+            items.append(current.data)
+            current = current.next
+
+        print(items)
+
+
+stack = Stacklist()
+stack.push(10)
+stack.push(20)
+stack.push(30)
+
+stack.display()      # [30, 20, 10]
+print(stack.pop())   # 30
+print(stack.peek())  # 20
+stack.display()      # [20, 10]

@@ -1,0 +1,29 @@
+class Stacklist:
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        self.items.append(item)
+
+    def pop(self):
+        if not self.items:
+            raise IndexError("pop from an empty stack")
+        return self.items.pop()
+
+    def peek(self):
+        if not self.items:
+            raise IndexError("peek at an empty stack")
+        return self.items[-1]
+
+    def display(self):
+        print(self.items)
+
+
+obj = Stacklist()
+obj.push(10)
+obj.push(20)
+obj.push(30)
+
+print(obj.pop())   # 30
+print(obj.peek())  # 20
+obj.display()      # [10, 20]

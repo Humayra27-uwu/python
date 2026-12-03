@@ -1,0 +1,83 @@
+print("Humayra Sanjida Hossain Tisha")
+print("ID: 25303189")
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+root = Node(50)
+root.left = Node(30)
+root.right = Node(70)
+root.left.left = Node(20)
+root.left.right = Node(40)
+root.right.left = Node(60)
+root.right.right = Node(80)
+print("Part 2: Tree Traversals")
+
+def inorder_traversal(node):
+    if node:
+        inorder_traversal(node.left)
+        print(node.data, end=" ")
+        inorder_traversal(node.right)
+def preorder_traversal(node):
+    if node:
+        print(node.data, end=" ")
+        preorder_traversal(node.left)
+        preorder_traversal(node.right)
+def postorder_traversal(node):
+    if node:
+        postorder_traversal(node.left)
+        postorder_traversal(node.right)
+        print(node.data, end=" ")
+    
+print("Inorder Traversal:")
+inorder_traversal(root)
+
+print("\nPreorder Traversal:")
+preorder_traversal(root)
+
+print("\nPostorder Traversal:")
+postorder_traversal(root)
+
+print("\nPart 3: search operation in BST")
+
+def search(root, key):
+    if root is None or root.data == key:
+        return root
+
+    if key < root.data:
+        return search(root.left, key)
+    return search(root.right, key)
+key = 40
+result = search(root, key)
+
+if result:
+    print(f"{key} found")
+else:
+    print(f"{key} not found")
+
+key = 90
+result = search(root, key)
+
+if result:
+    print(f"{key} found")
+else:
+    print(f"{key} not found")
+
+print("\nPart 4: node analysis in BST")
+def count_nodes(root):
+    if root is None:
+        return 0
+    return 1 + count_nodes(root.left) + count_nodes(root.right)
+print("Total number of nodes:", count_nodes(root))
+def count_leaf_nodes(root):
+    if root is None:
+        return 0
+    if root.left is None and root.right is None:
+        return 1
+    return count_leaf_nodes(root.left) + count_leaf_nodes(root.right)
+print("Total number of leaf nodes:", count_leaf_nodes(root))
+
+ 
+    
